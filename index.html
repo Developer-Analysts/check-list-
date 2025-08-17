@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login • Automobile Checklist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bg-road"><div class="headlights"></div></div>
+  <div class="login-card">
+    <h1>Automobile Checklist</h1>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+    <form action="{{ url_for('checklist') }}" method="POST" novalidate>
+      <label>Username <input type="text" name="username" required></label>
+      <label>Department
+        <select name="department" required>
+          <option value="">Select...</option>
+          <option>HR</option><option>Assembly</option><option>Maintenance</option>
+          <option>Store</option><option>WIP</option><option>Dispatch</option>
+        </select>
+      </label>
+      <label>Password <input type="password" name="password" required></label>
+      <button class="primary" type="submit">Login</button>
+    </form>
+  </div>
+</body>
+</html>

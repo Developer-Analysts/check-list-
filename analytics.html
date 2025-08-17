@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analytics • Automobile Checklist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="{{ url_for('login') }}">⬅ Login</a>
+      <a href="{{ url_for('download') }}">⬇ Download Excel</a>
+      <a href="{{ url_for('login') }}">🔁 New Entry</a>
+    </div>
+    <h2>Analytics Dashboard</h2>
+    <div class="analytics-grid">
+      <div class="card"><h3>Submissions Over Time</h3><img src="{{ p1 }}" alt="Submissions Over Time"></div>
+      <div class="card"><h3>Submissions by Department</h3><img src="{{ p2 }}" alt="Submissions by Department"></div>
+      <div class="card"><h3>Yes/No per Question</h3><img src="{{ p3 }}" alt="Yes/No per Question"></div>
+      <div class="card"><h3>No Rate per Question (%)</h3><img src="{{ p4 }}" alt="No Rate per Question"></div>
+    </div>
+  </div>
+</body>
+</html>

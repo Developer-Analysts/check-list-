@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checklist • Automobile Checklist</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="{{ url_for('login') }}">⬅ Back</a>
+      <a class="primary" href="{{ url_for('analytics') }}">📊 Analytics</a>
+    </div>
+    <h2>Pre-Checklist Details</h2>
+    <form action="{{ url_for('submit') }}" method="POST" id="checklistForm">
+      <input type="hidden" name="username" value="{{ username }}">
+      <input type="hidden" name="department" value="{{ department }}">
+
+      <div class="grid">
+        <label>Date: <input type="date" name="date" required></label>
+        <label>Line/Machine: <input type="text" name="machine" required></label>
+        <label>Line Leader: <input type="text" name="leader" required></label>
+        <label>Shift Incharge: <input type="text" name="shift" required></label>
+        <label>Process: <input type="text" name="process" required></label>
+        <label>Auditor: <input type="text" name="auditor" required></label>
+      </div>
+
+      <h2>Checklist Questions</h2>
+      <p class="note">Select Yes/No for each. When you choose <b>No</b>, Remarks become required.</p>
+      <table>
+        <thead>
+          <tr><th style="width:60px">S.No</th><th>Question</th><th style="width:80px">Yes</th><th style="width:80px">No</th><th>Remarks</th></tr>
+        </thead>
+        <tbody>
+          {% set questions = [
+          "Identification tag available in all part in assembly",
+          "NG, rework, customer return, recovery or hold components in lock and key area",
+          "Rework part 100% recheck on Leak and Light test",
+          "Clean WIP bins, FG boxes, chutters in one line.",
+          "AMC, Poka-yoke check sheet,  production report, LPA, report updated signed by TL",
+          "Random check for confirmation, SPPS & AMC is set against the nominal value and not utilizing the tolerance",
+          "Rework quarantine area physical parts matching with register and empro records",
+          "Cleanliness, no leaks, dust, fallen parts, on assembly line.",
+          "Parts not lying in non intended areas, storage in pre marked areas only",
+          "ensure all material handover to store team through Empro after setup change.",
+          "Burst testing is done till the part breaks and the data is recorded accordingly",
+          "Safety PPE, Electronics PPE adherence",
+          "No entry points on the line except the ESD tripod ESD Tripod wrist bend and foot strip in working.",
+          "All FG boxes are carried to despatch area after sealing",
+          "all incomplete boxes/trolleys of FW checked parts are sealed and handed over to Despatch at the shift or week end.",
+          "All station in one line and place with marking.",
+          "Dustbin with categorise identification and place marking.",
+          "Final station customer compliant OPL display, Data Entry online, Defect record , poison test record.",
+          "Axillarys on line dust free, identification, validation and close , place marking.",
+          "Chutter rack in one line with 5T and flag identification. No broken and No dust.",
+          "Gluing m/c All symbolic identification as per AMC and wire harness routing, No glue spread on floor and dust free entire unit.",
+          "Single Pease flow follow"
+          ] %}
+          {% for q in questions %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ q }}</td>
+            <td><label><input type="radio" name="q{{ loop.index }}" value="Yes" required> Yes</label></td>
+            <td><label><input type="radio" name="q{{ loop.index }}" value="No" required> No</label></td>
+            <td><input type="text" name="r{{ loop.index }}" placeholder="Remarks (required if No)"></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="sticky-actions">
+        <button class="primary" type="submit">Submit Checklist</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.querySelectorAll('input[type="radio"]').forEach(function(radio) {
+      radio.addEventListener('change', function() {
+        var name = this.name;
+        var index = name.replace('q','');
+        var remarks = document.querySelector('input[name="r' + index + '"]');
+        if (!remarks) return;
+        if (this.value === 'No') remarks.setAttribute('required', 'required');
+        else remarks.removeAttribute('required');
+      });
+    });
+  </script>
+</body>
+</html>
